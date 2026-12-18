@@ -15,6 +15,7 @@ Fl4shMiner is a GPU miner for NVIDIA CUDA and AMD OpenCL devices. It supports Wi
 - [Parano1d / Poseidon2b (NOID)](#parano1d--poseidon2b-noid)
 - [Quantus (QUAN)](#quantus-quan)
 - [Proxima (PROX)](#proxima-prox)
+- [Tenrai (TRAI)](#tenrai-trai)
 
 ## Supported GPUs
 
@@ -36,6 +37,8 @@ Fl4shMiner is a GPU miner for NVIDIA CUDA and AMD OpenCL devices. It supports Wi
 > **Quantus / QUAN support:** RTX 30 Series (SM86), RTX 40 Series (SM89), and RTX 50 Series (SM120).
 >
 > **Proxima / PROX support:** NVIDIA GTX 10 Series through RTX 50 Series.
+>
+> **Tenrai / TRAI support:** NVIDIA GTX 10 Series through RTX 50 Series, including CMP 170HX.
 
 ### AMD CPAY)
 
@@ -54,6 +57,7 @@ Fl4shMiner is a GPU miner for NVIDIA CUDA and AMD OpenCL devices. It supports Wi
 - Poseidon2b (NOID) CUDA kernels optimized for SM86, SM89, and SM120 GPUs.
 - Quantus (QUAN) CUDA kernels optimized for SM86, SM89, and SM120 GPUs.
 - Dedicated Proxima (PROX) CUDA kernels for NVIDIA GTX 10 through RTX 50 Series GPUs.
+- Optimized Tenrai (TRAI) CUDA kernels with CMP 170HX and mixed-GPU rig support.
 - Automatic per-GPU launch tuning for improved out-of-the-box performance.
 - Optimized CUDA kernels.
 - Faster parallel initialization for multi-GPU rigs.
@@ -329,5 +333,59 @@ Fl4shMiner supports **InnovLab, K1Pool, Cryo Pool, HimPool, proximamine, and Sup
 [View or download the Proxima (PROX) HiveOS configuration](configs/hiveos/fl4shminer-prox.json)
 
 Import `fl4shminer-prox.json` into HiveOS to create the preconfigured flight sheet.
+
+[Back to Supported Algorithms](#supported-algorithms)
+
+---
+
+## Tenrai (TRAI)
+
+Fl4shMiner supports Tenrai mainnet mining on NVIDIA GTX 10 Series through RTX 50 Series GPUs, including the CMP 170HX. Tenrai support was introduced in v1.6.7, with further kernel optimizations and improved mixed-GPU rig support in v1.6.8.
+
+Supported algorithm aliases are `tenq` and `trai`.
+
+### Command-Line Examples
+
+**Windows**
+
+```bash
+fl4shminer.exe -a tenq --pool stratum+tls://trai.suprnova.cc:8686 -w YOUR_TENRAI_WALLET.worker1 -pass x
+```
+
+**Linux**
+
+```bash
+./fl4shminer -a tenq --pool stratum+tls://trai.suprnova.cc:8686 -w YOUR_TENRAI_WALLET.worker1 -pass x
+```
+
+Replace `YOUR_TENRAI_WALLET` with your TRAI wallet address and `worker1` with your preferred worker name. Tenrai is also available in Guided Setup and the Web Dashboard.
+
+### Tested Performance
+
+Fl4shMiner v1.6.8 includes improved Tenrai kernel performance across supported NVIDIA GPUs. Detailed per-GPU benchmark results will be added when available.
+
+### Developer Fee
+
+Tenrai mining includes a **2% developer fee**.
+
+### Pool Integration
+
+Fl4shMiner includes built-in support for the following Tenrai mining pools:
+
+- Suprnova
+- Tenrai Pool
+- AriaPool
+- InnovLab
+- InnovPool
+- NushyPool
+- MineBTQ
+
+Suprnova TLS endpoint: `stratum+tls://trai.suprnova.cc:8686`.
+
+### HiveOS Configuration
+
+[View or download the Tenrai (TRAI) HiveOS configuration](configs/hiveos/fl4shminer-trai.json)
+
+Import `fl4shminer-trai.json` into HiveOS to create the preconfigured flight sheet.
 
 [Back to Supported Algorithms](#supported-algorithms)
