@@ -30,7 +30,8 @@ Fl4shMiner is a GPU miner for NVIDIA CUDA and AMD OpenCL devices. It supports Wi
 - NVIDIA CMP Mining GPUs
 - NVIDIA Workstation GPUs
 
-> **PearlHash support:** RTX 20 Series (Turing), RTX 30 Series (Ampere), TX 40 Series (Ada Lovelace) and RTX 50 Series (Blackwell). Additional NVIDIA architectures are planned for future releases.
+> **PearlHash support:** RTX 20 Series (Turing), RTX 30 Series (Ampere), TX 40 Series (Ada Lovelace) and RTX 50 Series (Blackwell). CMP 170 HX.
+Additional NVIDIA architectures are planned for future releases.
 >
 > **Parano1d / NOID support:** RTX 30 Series (SM86), RTX 40 Series (SM89), and RTX 50 Series (SM120).
 >
